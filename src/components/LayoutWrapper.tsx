@@ -6,13 +6,13 @@ import Footer from "./Footer";
 
 export default function LayoutWrapper({ children }: { children: React.ReactNode }) {
     const pathname = usePathname();
-    const isHomePage = pathname === "/";
+    const isFunnel = pathname.startsWith("/audit");
 
     return (
         <>
-            {!isHomePage && <Navbar />}
+            {!isFunnel && <Navbar />}
             <main>{children}</main>
-            {!isHomePage && <Footer />}
+            {!isFunnel && <Footer />}
         </>
     );
 }

@@ -9,11 +9,11 @@ import { cn } from "@/lib/utils";
 
 const navLinks = [
     { name: "Home", href: "/" },
-    { name: "Services", href: "/services" },
-    { name: "About", href: "/about" },
-    { name: "Case Studies", href: "/case-studies" },
-    { name: "Blog", href: "/blog" },
-    { name: "Contact", href: "/contact" },
+    { name: "Why FDE", href: "/#why" },
+    { name: "Process", href: "/#process" },
+    { name: "Results", href: "/#results" },
+    { name: "30-Day Deployment", href: "/audit" },
+    { name: "FAQ", href: "/#faq" },
 ];
 
 export default function Navbar() {
@@ -56,9 +56,9 @@ export default function Navbar() {
                             {link.name}
                         </Link>
                     ))}
-                    <Link href="/contact">
+                    <Link href="/#book">
                         <Button variant="primary" size="sm" className="rounded-full px-6 py-2 shadow-[0_5px_15px_rgba(255,77,0,0.2)]">
-                            Let's Talk
+                            Book 10-Min Audit
                         </Button>
                     </Link>
                 </div>
@@ -93,11 +93,11 @@ export default function Navbar() {
                                 </Link>
                             ))}
                             <Link
-                                href="/contact"
+                                href="/#book"
                                 className="mt-4 px-6 py-3 rounded-xl bg-white text-black font-bold text-center"
                                 onClick={() => setIsOpen(false)}
                             >
-                                Let's Talk
+                                Book 10-Min Audit
                             </Link>
                         </div>
                     </motion.div>

@@ -36,8 +36,8 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Ai Dynamic Advisory | AI Business Consulting South Africa",
-  description: "Empowering South African businesses with cutting-edge AI solutions. Strategic consulting, automation, and digital transformation.",
+  title: "Ai Dynamic Advisory | Forward-Deployed AI Engineering",
+  description: "We embed forward-deployed AI engineers in medium and enterprise businesses — taking one workflow at a time from audit to trusted production system, with the evidence to prove it works.",
   icons: {
     icon: "/favicon.png",
   },
