@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight, Cpu, Check, X } from "lucide-react";
 import AuditForm from "@/components/AuditForm";
+import RunLog from "@/components/fde/RunLog";
+import Counter from "@/components/fde/Counter";
+import Reveal from "@/components/fde/Reveal";
 
 export const metadata: Metadata = {
     title: "One Workflow. 30 Days. In Production. | Ai Dynamic Advisory",
@@ -11,34 +13,34 @@ export const metadata: Metadata = {
 
 const checkpoints = [
     {
-        day: "DAY 0",
+        day: "00",
         title: "The 10-minute audit call",
         body: "You tell us which workflow costs the most time or money. We trace it with you — who touches it, what systems it crosses, what a failure costs. Then we pick the target and scope the engagement.",
-        artifact: "Audit one-pager: the workflow, the manual cost, the deployment plan",
+        artifact: "AUDIT ONE-PAGER",
     },
     {
-        day: "DAY 7",
+        day: "07",
         title: "Working agent",
         body: "A working agent runs your actual workflow on your actual data — not a demo dataset. You watch it process real items end to end and see exactly where it's strong and where it isn't yet.",
-        artifact: "Live run on real data + run log you can read line by line",
+        artifact: "LIVE RUN + READABLE RUN LOG",
     },
     {
-        day: "DAY 14",
+        day: "14",
         title: "Recoverable system",
         body: "The agent becomes a system: retries, failure handling, resumability, and human checkpoints at the steps that need judgement. When something goes wrong, it's flagged and queued — never silently dropped.",
-        artifact: "Failure-handling map + human-in-the-loop checkpoints",
+        artifact: "FAILURE MAP + HUMAN CHECKPOINTS",
     },
     {
-        day: "DAY 21",
+        day: "21",
         title: "Evaluated system",
         body: "We run the eval suite: pass rates against real cases, failure categories, cost per run. This is the step almost everyone skips — and the reason most AI pilots never earn trust.",
-        artifact: "Eval report: pass rate, failure categories, cost per run",
+        artifact: "EVAL REPORT",
     },
     {
-        day: "DAY 30",
+        day: "30",
         title: "Production deployment",
         body: "The system goes live inside your stack with logging, monitoring and a rollback plan. Your team is trained on the checkpoints. You hold the evidence pack that proves what it does.",
-        artifact: "Production system + evidence pack + expansion roadmap",
+        artifact: "PRODUCTION SYSTEM + EVIDENCE PACK",
     },
 ];
 
@@ -65,166 +67,194 @@ const notForYou = [
 
 export default function AuditFunnelPage() {
     return (
-        <div className="bg-black text-white">
+        <div className="bg-black text-paper">
             {/* Minimal top bar — no nav, this is a funnel */}
-            <header className="px-6 py-5 border-b border-white/5 flex justify-between items-center max-w-6xl mx-auto w-full">
-                <Link href="/" className="flex items-center gap-2">
-                    <Cpu className="w-6 h-6 text-primary" />
-                    <span className="font-bold tracking-tight uppercase text-sm">
-                        Ai Dynamic <span className="text-primary italic">Advisory</span>
-                    </span>
-                </Link>
-                <a
-                    href="#book"
-                    className="bg-primary text-black font-bold rounded-full px-5 py-2 text-sm hover:shadow-[0_0_20px_rgba(255,77,0,0.5)] transition-all"
-                >
-                    Book the 10-Min Call
-                </a>
+            <header className="border-b border-white/10">
+                <div className="px-6 py-4 flex justify-between items-center max-w-7xl mx-auto">
+                    <Link href="/" className="flex items-baseline gap-3">
+                        <span className="font-display text-2xl tracking-[0.06em]">
+                            AI DYNAMIC <span className="text-primary">ADVISORY</span>
+                        </span>
+                    </Link>
+                    <a
+                        href="#book"
+                        className="bg-primary text-black font-mono font-bold text-xs uppercase tracking-widest px-5 py-2.5 hover:bg-secondary transition-colors"
+                    >
+                        Book the 10-Min Call
+                    </a>
+                </div>
             </header>
 
             {/* Hero */}
-            <section className="bg-gradient-hero px-6 pt-24 pb-20">
-                <div className="max-w-4xl mx-auto text-center">
-                    <p className="font-mono text-primary text-xs uppercase tracking-[0.3em] mb-6">
-                        FDE-as-a-Service // 30-Day Deployment
-                    </p>
-                    <h1 className="text-5xl md:text-7xl font-bold leading-tight mb-8">
-                        One workflow.
-                        <br />
-                        Thirty days.
-                        <br />
-                        <span className="text-gradient">In production.</span>
-                    </h1>
-                    <p className="text-xl text-white/60 max-w-2xl mx-auto mb-10 leading-relaxed">
-                        Every company can now buy intelligence. The advantage is where, how and why
-                        it&apos;s deployed. We embed a forward-deployed AI engineer in your business
-                        and take one workflow from mess to measured production system — in 30 days.
-                    </p>
-                    <a
-                        href="#book"
-                        className="inline-flex bg-primary text-black font-bold rounded-xl px-8 py-4 items-center gap-2 hover:shadow-[0_0_25px_rgba(255,77,0,0.5)] transition-all"
-                    >
-                        Book a 10-Minute Audit Call
-                        <ArrowRight className="w-5 h-5" />
-                    </a>
+            <section className="relative blueprint blueprint-fade px-6 pt-20 md:pt-28 pb-20">
+                <div className="max-w-7xl mx-auto grid lg:grid-cols-[1.15fr_1fr] gap-14 items-center">
+                    <div>
+                        <p className="font-mono text-primary text-[11px] uppercase tracking-[0.35em] mb-8">
+                            FDE-as-a-Service // 30-Day Deployment
+                        </p>
+                        <h1 className="font-display leading-[0.92] tracking-[0.01em] text-[clamp(3.8rem,9vw,8rem)]">
+                            One workflow.
+                            <br />
+                            Thirty days.
+                            <br />
+                            <span className="text-primary">In production.</span>
+                        </h1>
+                        <p className="text-white/55 text-lg max-w-xl mt-8 mb-10 leading-relaxed">
+                            Every company can now buy intelligence. The advantage is where, how and
+                            why it&apos;s deployed. We embed a forward-deployed AI engineer in your
+                            business and take one workflow from mess to measured production
+                            system — in 30 days.
+                        </p>
+                        <a
+                            href="#book"
+                            className="inline-block bg-primary text-black font-mono font-bold text-sm uppercase tracking-widest px-8 py-4 hover:bg-secondary transition-colors"
+                        >
+                            Book a 10-Minute Audit Call
+                        </a>
+                    </div>
+                    <Reveal delay={0.2}>
+                        <RunLog />
+                        <p className="font-mono text-[10px] uppercase tracking-[0.25em] text-white/30 mt-3 text-right">
+                            Actual run log — live client deployment
+                        </p>
+                    </Reveal>
                 </div>
             </section>
 
             {/* Thesis */}
-            <section className="px-6 py-20 border-t border-white/5">
-                <div className="max-w-3xl mx-auto">
-                    <h2 className="text-3xl md:text-4xl font-bold mb-8">
-                        You don&apos;t need another AI strategy.
-                        <br />
-                        <span className="text-gradient">You need one workflow in production.</span>
-                    </h2>
-                    <div className="space-y-5 text-white/60 text-lg leading-relaxed">
-                        <p>
-                            Somewhere in your business there is a process chain that eats hours every
-                            day: an invoice that gets typed into three systems, a lead that waits for
-                            a human to reply, a mailbox that someone reconciles by hand.
-                        </p>
-                        <p>
-                            Everyone tells you AI can fix it. Almost nobody will stand in your
-                            operation, trace the workflow end to end, build the system into your
-                            stack, and stay accountable until the run logs prove it works.
-                        </p>
-                        <p className="text-white font-bold">
-                            That is the job we do. It has a name — forward-deployed engineering — and
-                            a fixed shape: audit, build, evaluate, deploy. In 30 days.
-                        </p>
-                    </div>
+            <section className="px-6 py-24 border-t border-white/10">
+                <div className="max-w-7xl mx-auto grid lg:grid-cols-[1fr_1.2fr] gap-14">
+                    <Reveal>
+                        <h2 className="font-display text-5xl md:text-6xl leading-[0.95] tracking-[0.02em]">
+                            You don&apos;t need
+                            <br />
+                            another AI strategy<span className="text-primary">.</span>
+                        </h2>
+                    </Reveal>
+                    <Reveal delay={0.1}>
+                        <div className="space-y-6 text-white/60 text-lg leading-relaxed">
+                            <p>
+                                Somewhere in your business there is a process chain that eats hours
+                                every day: an invoice that gets typed into three systems, a lead
+                                that waits for a human to reply, a mailbox someone reconciles by
+                                hand.
+                            </p>
+                            <p>
+                                Everyone tells you AI can fix it. Almost nobody will stand in your
+                                operation, trace the workflow end to end, build the system into your
+                                stack, and stay accountable until the run logs prove it works.
+                            </p>
+                            <p className="text-paper font-bold">
+                                That is the job we do. It has a name — forward-deployed
+                                engineering — and a fixed shape: audit, build, evaluate, deploy. In
+                                30 days.
+                            </p>
+                        </div>
+                    </Reveal>
                 </div>
             </section>
 
             {/* Checkpoints */}
-            <section className="px-6 py-20 border-t border-white/5">
-                <div className="max-w-4xl mx-auto">
-                    <h2 className="text-3xl md:text-4xl font-bold mb-4 text-center">
-                        The 30-day deployment, checkpoint by checkpoint
-                    </h2>
-                    <p className="text-white/50 text-center mb-16 max-w-2xl mx-auto">
-                        Every checkpoint produces an artifact you can hold us to. No vibes, no
-                        vapourware — evidence at every step.
+            <section className="px-6 py-24 border-t border-white/10">
+                <div className="max-w-5xl mx-auto">
+                    <div className="flex items-baseline gap-4 border-b border-white/15 pb-5 mb-4">
+                        <span className="font-mono text-primary text-xs tracking-widest">01 /</span>
+                        <h2 className="font-display text-4xl md:text-5xl tracking-[0.03em] leading-none">
+                            The 30 days, checkpoint by checkpoint
+                        </h2>
+                    </div>
+                    <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-white/35 mb-14">
+                        Every checkpoint produces an artifact you can hold us to
                     </p>
-                    <div className="space-y-6">
-                        {checkpoints.map((c) => (
-                            <div key={c.day} className="glass rounded-2xl p-8 md:p-10">
-                                <div className="flex flex-col md:flex-row md:items-baseline gap-2 md:gap-6 mb-4">
-                                    <span className="font-mono text-primary text-sm tracking-widest shrink-0 w-20">
+                    {checkpoints.map((c, i) => (
+                        <Reveal key={c.day} delay={i * 0.04}>
+                            <div className="group grid md:grid-cols-[140px_1fr] gap-4 md:gap-10 py-10 border-b border-white/10 hover:bg-white/[0.02] transition-colors md:px-4 md:-mx-4">
+                                <div className="leading-none">
+                                    <span className="font-mono text-[10px] uppercase tracking-[0.3em] text-white/35 block mb-2">
+                                        Day
+                                    </span>
+                                    <span className="font-display text-7xl text-white/20 group-hover:text-primary transition-colors">
                                         {c.day}
                                     </span>
-                                    <h3 className="text-2xl font-bold">{c.title}</h3>
                                 </div>
-                                <p className="text-white/60 leading-relaxed md:pl-26 mb-4">{c.body}</p>
-                                <p className="font-mono text-xs text-primary/80 uppercase tracking-wider md:pl-26">
-                                    Artifact → {c.artifact}
-                                </p>
+                                <div className="max-w-2xl">
+                                    <h3 className="text-2xl font-bold mb-3">{c.title}</h3>
+                                    <p className="text-white/55 leading-relaxed mb-5">{c.body}</p>
+                                    <span className="inline-block font-mono text-[10px] uppercase tracking-[0.2em] text-primary border border-primary/40 px-3 py-2">
+                                        → {c.artifact}
+                                    </span>
+                                </div>
                             </div>
-                        ))}
-                    </div>
+                        </Reveal>
+                    ))}
                 </div>
             </section>
 
-            {/* Evidence pack */}
-            <section className="px-6 py-20 border-t border-white/5">
-                <div className="max-w-3xl mx-auto">
-                    <h2 className="text-3xl md:text-4xl font-bold mb-10 text-center">
-                        What you hold on <span className="text-gradient">day 30</span>
-                    </h2>
-                    <ul className="space-y-4">
-                        {evidence.map((e) => (
-                            <li key={e} className="flex items-start gap-4 text-white/70 text-lg">
-                                <Check className="w-6 h-6 text-primary shrink-0 mt-0.5" />
-                                {e}
-                            </li>
-                        ))}
-                    </ul>
-                </div>
-            </section>
-
-            {/* Proof */}
-            <section className="px-6 py-20 border-t border-white/5">
-                <div className="max-w-4xl mx-auto glass rounded-2xl p-10 md:p-12">
-                    <p className="font-mono text-xs uppercase tracking-[0.2em] text-primary mb-6">
-                        From a live deployment
-                    </p>
-                    <p className="text-2xl md:text-3xl font-bold leading-snug mb-6">
-                        117 000+ mailbox items migrated by an autonomous engine — every copied,
-                        skipped and failed item accounted for in the run logs.
-                    </p>
-                    <p className="text-white/50 leading-relaxed">
-                        Built for a professional services firm with zero tolerance for silent data
-                        loss. The engine is resumable, logs per folder, and flags every failure for
-                        human review. This is the standard your workflow gets held to.
-                    </p>
+            {/* Day 30 + proof */}
+            <section className="px-6 py-24 border-t border-white/10">
+                <div className="max-w-7xl mx-auto grid lg:grid-cols-2 gap-14">
+                    <Reveal>
+                        <div className="flex items-baseline gap-4 border-b border-white/15 pb-5 mb-10">
+                            <span className="font-mono text-primary text-xs tracking-widest">02 /</span>
+                            <h2 className="font-display text-4xl tracking-[0.03em] leading-none">
+                                What you hold on day 30
+                            </h2>
+                        </div>
+                        <ul className="space-y-4 font-mono text-sm text-white/60">
+                            {evidence.map((e) => (
+                                <li key={e}>
+                                    <span className="text-primary mr-3">→</span>
+                                    {e}
+                                </li>
+                            ))}
+                        </ul>
+                    </Reveal>
+                    <Reveal delay={0.1}>
+                        <div className="border border-white/15 bg-[#050505] p-10 h-full flex flex-col justify-center">
+                            <p className="font-mono text-[10px] uppercase tracking-[0.3em] text-primary mb-8">
+                                From a live deployment
+                            </p>
+                            <div className="font-display text-8xl leading-none mb-4">
+                                <Counter value={117423} />
+                            </div>
+                            <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-white/40 mb-8">
+                                mailbox items migrated — every one accounted for
+                            </p>
+                            <p className="text-white/55 leading-relaxed">
+                                Built for a professional services firm with zero tolerance for
+                                silent data loss. Resumable engine, per-folder run logs, every
+                                failure flagged for human review. This is the standard your
+                                workflow gets held to.
+                            </p>
+                        </div>
+                    </Reveal>
                 </div>
             </section>
 
             {/* Fit */}
-            <section className="px-6 py-20 border-t border-white/5">
-                <div className="max-w-4xl mx-auto grid md:grid-cols-2 gap-8">
-                    <div className="rounded-2xl border border-primary/40 bg-primary/5 p-8">
-                        <h3 className="font-mono text-xs uppercase tracking-[0.2em] text-primary mb-6">
+            <section className="px-6 py-24 border-t border-white/10">
+                <div className="max-w-7xl mx-auto grid md:grid-cols-2 border-t border-l border-white/10">
+                    <div className="border-b border-r border-white/10 p-10">
+                        <h3 className="font-mono text-[10px] uppercase tracking-[0.3em] text-primary mb-8">
                             This is for you if
                         </h3>
-                        <ul className="space-y-4">
+                        <ul className="space-y-5 text-white/75">
                             {forYou.map((f) => (
-                                <li key={f} className="flex items-start gap-3 text-white/80">
-                                    <Check className="w-5 h-5 text-primary shrink-0 mt-1" />
+                                <li key={f} className="flex gap-4">
+                                    <span className="font-mono text-primary shrink-0">→</span>
                                     {f}
                                 </li>
                             ))}
                         </ul>
                     </div>
-                    <div className="rounded-2xl border border-white/10 p-8">
-                        <h3 className="font-mono text-xs uppercase tracking-[0.2em] text-white/40 mb-6">
+                    <div className="border-b border-r border-white/10 p-10">
+                        <h3 className="font-mono text-[10px] uppercase tracking-[0.3em] text-white/35 mb-8">
                             This is not for you if
                         </h3>
-                        <ul className="space-y-4">
+                        <ul className="space-y-5 text-white/45">
                             {notForYou.map((f) => (
-                                <li key={f} className="flex items-start gap-3 text-white/50">
-                                    <X className="w-5 h-5 text-white/30 shrink-0 mt-1" />
+                                <li key={f} className="flex gap-4">
+                                    <span className="font-mono text-white/30 shrink-0">✕</span>
                                     {f}
                                 </li>
                             ))}
@@ -234,23 +264,26 @@ export default function AuditFunnelPage() {
             </section>
 
             {/* Book */}
-            <section id="book" className="px-6 py-24 border-t border-white/5 bg-gradient-hero">
+            <section id="book" className="px-6 py-28 border-t border-white/10 blueprint">
                 <div className="max-w-3xl mx-auto text-center">
-                    <h2 className="text-4xl md:text-5xl font-bold mb-4">
-                        The ask: <span className="text-gradient">10 minutes</span>
+                    <p className="font-mono text-primary text-[11px] uppercase tracking-[0.35em] mb-6">
+                        The Ask
+                    </p>
+                    <h2 className="font-display text-7xl md:text-8xl leading-[0.9] tracking-[0.02em] mb-6">
+                        Ten minutes<span className="text-primary">.</span>
                     </h2>
-                    <p className="text-white/60 mb-12 max-w-xl mx-auto">
-                        Worst case, you leave with a free audit one-pager naming your highest-ROI AI
-                        workflow. Best case, that workflow is in production 30 days later.
+                    <p className="text-white/55 mb-12 max-w-xl mx-auto leading-relaxed">
+                        Worst case, you leave with a free audit one-pager naming your highest-ROI
+                        AI workflow. Best case, that workflow is in production 30 days later.
                     </p>
                     <AuditForm />
                 </div>
             </section>
 
-            <footer className="px-6 py-10 border-t border-white/5 text-center text-white/30 text-xs">
-                © 2026 Ai Dynamic Advisory. All rights reserved. ·{" "}
+            <footer className="px-6 py-8 border-t border-white/10 text-center font-mono text-[10px] uppercase tracking-[0.2em] text-white/30">
+                © 2026 Ai Dynamic Advisory ·{" "}
                 <Link href="/" className="hover:text-primary transition-colors">
-                    aidynamicadvisory main site
+                    Main site
                 </Link>
             </footer>
         </div>

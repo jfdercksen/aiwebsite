@@ -3,7 +3,7 @@
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
-import { Menu, X, Cpu } from "lucide-react";
+import { Menu, X } from "lucide-react";
 import Button from "@/components/ui/Button";
 import { cn } from "@/lib/utils";
 
@@ -36,12 +36,9 @@ export default function Navbar() {
             )}
         >
             <div className="max-w-7xl mx-auto flex justify-between items-center">
-                <Link href="/" className="flex items-center gap-2 group">
-                    <div className="w-10 h-10 rounded-lg bg-primary/20 flex items-center justify-center group-hover:bg-primary/30 transition-colors">
-                        <Cpu className="w-6 h-6 text-primary" />
-                    </div>
-                    <span className="text-xl font-bold tracking-tight text-white uppercase">
-                        Ai Dynamic <span className="text-primary italic">Advisory</span>
+                <Link href="/" className="flex items-baseline gap-3">
+                    <span className="font-display text-2xl tracking-[0.06em] text-white">
+                        AI DYNAMIC <span className="text-primary">ADVISORY</span>
                     </span>
                 </Link>
 
@@ -57,7 +54,7 @@ export default function Navbar() {
                         </Link>
                     ))}
                     <Link href="/#book">
-                        <Button variant="primary" size="sm" className="rounded-full px-6 py-2 shadow-[0_5px_15px_rgba(255,77,0,0.2)]">
+                        <Button variant="primary" size="sm" className="rounded-none px-6 py-2.5 font-mono text-xs uppercase tracking-widest">
                             Book 10-Min Audit
                         </Button>
                     </Link>
