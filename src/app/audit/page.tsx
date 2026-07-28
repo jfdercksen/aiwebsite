@@ -53,6 +53,25 @@ const evidence = [
     "Roadmap for the next workflow, priced against proven ROI",
 ];
 
+const proof = [
+    {
+        stat: <Counter value={117423} />,
+        label: "mailbox items migrated for a legal archive — every one accounted for",
+    },
+    {
+        stat: <Counter value={4117} />,
+        label: "regulatory alerts parsed and mapped to primary sources — zero failures",
+    },
+    {
+        stat: "19",
+        label: "AI skills running a production marketing operation, quotes to ad reports",
+    },
+    {
+        stat: "12",
+        label: "compliance & billing automation domains on one multi-tenant engine",
+    },
+];
+
 const forYou = [
     "Medium and enterprise businesses with document- and communication-heavy operations",
     "Finance, admin, sales, customer ops or compliance chains run on copy-paste and tribal knowledge",
@@ -67,9 +86,9 @@ const notForYou = [
 
 export default function AuditFunnelPage() {
     return (
-        <div className="bg-black text-paper">
+        <div className="bg-paper text-ink">
             {/* Minimal top bar — no nav, this is a funnel */}
-            <header className="border-b border-white/10">
+            <header className="border-b border-ink/15">
                 <div className="px-6 py-4 flex justify-between items-center max-w-7xl mx-auto">
                     <Link href="/" className="flex items-baseline gap-3">
                         <span className="font-display text-2xl tracking-[0.06em]">
@@ -78,7 +97,7 @@ export default function AuditFunnelPage() {
                     </Link>
                     <a
                         href="#book"
-                        className="bg-primary text-black font-mono font-bold text-xs uppercase tracking-widest px-5 py-2.5 hover:bg-secondary transition-colors"
+                        className="bg-primary text-white font-mono font-bold text-xs uppercase tracking-widest px-5 py-2.5 hover:bg-ink transition-colors"
                     >
                         Book the 10-Min Call
                     </a>
@@ -86,7 +105,7 @@ export default function AuditFunnelPage() {
             </header>
 
             {/* Hero */}
-            <section className="relative blueprint blueprint-fade px-6 pt-20 md:pt-28 pb-20">
+            <section className="relative blueprint-light px-6 pt-20 md:pt-28 pb-20">
                 <div className="max-w-7xl mx-auto grid lg:grid-cols-[1.15fr_1fr] gap-14 items-center">
                     <div>
                         <p className="font-mono text-primary text-[11px] uppercase tracking-[0.35em] mb-8">
@@ -99,7 +118,7 @@ export default function AuditFunnelPage() {
                             <br />
                             <span className="text-primary">In production.</span>
                         </h1>
-                        <p className="text-white/55 text-lg max-w-xl mt-8 mb-10 leading-relaxed">
+                        <p className="text-ink/60 text-lg max-w-xl mt-8 mb-10 leading-relaxed">
                             Every company can now buy intelligence. The advantage is where, how and
                             why it&apos;s deployed. We embed a forward-deployed AI engineer in your
                             business and take one workflow from mess to measured production
@@ -107,14 +126,14 @@ export default function AuditFunnelPage() {
                         </p>
                         <a
                             href="#book"
-                            className="inline-block bg-primary text-black font-mono font-bold text-sm uppercase tracking-widest px-8 py-4 hover:bg-secondary transition-colors"
+                            className="inline-block bg-primary text-white font-mono font-bold text-sm uppercase tracking-widest px-8 py-4 hover:bg-ink transition-colors"
                         >
                             Book a 10-Minute Audit Call
                         </a>
                     </div>
                     <Reveal delay={0.2}>
                         <RunLog />
-                        <p className="font-mono text-[10px] uppercase tracking-[0.25em] text-white/30 mt-3 text-right">
+                        <p className="font-mono text-[10px] uppercase tracking-[0.25em] text-ink/40 mt-3 text-right">
                             Actual run log — live client deployment
                         </p>
                     </Reveal>
@@ -122,7 +141,7 @@ export default function AuditFunnelPage() {
             </section>
 
             {/* Thesis */}
-            <section className="px-6 py-24 border-t border-white/10">
+            <section className="px-6 py-24 border-t border-ink/10">
                 <div className="max-w-7xl mx-auto grid lg:grid-cols-[1fr_1.2fr] gap-14">
                     <Reveal>
                         <h2 className="font-display text-5xl md:text-6xl leading-[0.95] tracking-[0.02em]">
@@ -132,7 +151,7 @@ export default function AuditFunnelPage() {
                         </h2>
                     </Reveal>
                     <Reveal delay={0.1}>
-                        <div className="space-y-6 text-white/60 text-lg leading-relaxed">
+                        <div className="space-y-6 text-ink/65 text-lg leading-relaxed">
                             <p>
                                 Somewhere in your business there is a process chain that eats hours
                                 every day: an invoice that gets typed into three systems, a lead
@@ -144,7 +163,7 @@ export default function AuditFunnelPage() {
                                 operation, trace the workflow end to end, build the system into your
                                 stack, and stay accountable until the run logs prove it works.
                             </p>
-                            <p className="text-paper font-bold">
+                            <p className="text-ink font-bold">
                                 That is the job we do. It has a name — forward-deployed
                                 engineering — and a fixed shape: audit, build, evaluate, deploy. In
                                 30 days.
@@ -155,32 +174,32 @@ export default function AuditFunnelPage() {
             </section>
 
             {/* Checkpoints */}
-            <section className="px-6 py-24 border-t border-white/10">
+            <section className="px-6 py-24 border-t border-ink/10">
                 <div className="max-w-5xl mx-auto">
-                    <div className="flex items-baseline gap-4 border-b border-white/15 pb-5 mb-4">
+                    <div className="flex items-baseline gap-4 border-b border-ink/20 pb-5 mb-4">
                         <span className="font-mono text-primary text-xs tracking-widest">01 /</span>
                         <h2 className="font-display text-4xl md:text-5xl tracking-[0.03em] leading-none">
                             The 30 days, checkpoint by checkpoint
                         </h2>
                     </div>
-                    <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-white/35 mb-14">
+                    <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-ink/45 mb-14">
                         Every checkpoint produces an artifact you can hold us to
                     </p>
                     {checkpoints.map((c, i) => (
                         <Reveal key={c.day} delay={i * 0.04}>
-                            <div className="group grid md:grid-cols-[140px_1fr] gap-4 md:gap-10 py-10 border-b border-white/10 hover:bg-white/[0.02] transition-colors md:px-4 md:-mx-4">
+                            <div className="group grid md:grid-cols-[140px_1fr] gap-4 md:gap-10 py-10 border-b border-ink/10 hover:bg-ink/[0.03] transition-colors md:px-4 md:-mx-4">
                                 <div className="leading-none">
-                                    <span className="font-mono text-[10px] uppercase tracking-[0.3em] text-white/35 block mb-2">
+                                    <span className="font-mono text-[10px] uppercase tracking-[0.3em] text-ink/45 block mb-2">
                                         Day
                                     </span>
-                                    <span className="font-display text-7xl text-white/20 group-hover:text-primary transition-colors">
+                                    <span className="font-display text-7xl text-ink/20 group-hover:text-primary transition-colors">
                                         {c.day}
                                     </span>
                                 </div>
                                 <div className="max-w-2xl">
                                     <h3 className="text-2xl font-bold mb-3">{c.title}</h3>
-                                    <p className="text-white/55 leading-relaxed mb-5">{c.body}</p>
-                                    <span className="inline-block font-mono text-[10px] uppercase tracking-[0.2em] text-primary border border-primary/40 px-3 py-2">
+                                    <p className="text-ink/60 leading-relaxed mb-5">{c.body}</p>
+                                    <span className="inline-block font-mono text-[10px] uppercase tracking-[0.2em] text-primary border border-primary/50 px-3 py-2">
                                         → {c.artifact}
                                     </span>
                                 </div>
@@ -191,16 +210,16 @@ export default function AuditFunnelPage() {
             </section>
 
             {/* Day 30 + proof */}
-            <section className="px-6 py-24 border-t border-white/10">
+            <section className="px-6 py-24 border-t border-ink/10">
                 <div className="max-w-7xl mx-auto grid lg:grid-cols-2 gap-14">
                     <Reveal>
-                        <div className="flex items-baseline gap-4 border-b border-white/15 pb-5 mb-10">
+                        <div className="flex items-baseline gap-4 border-b border-ink/20 pb-5 mb-10">
                             <span className="font-mono text-primary text-xs tracking-widest">02 /</span>
                             <h2 className="font-display text-4xl tracking-[0.03em] leading-none">
                                 What you hold on day 30
                             </h2>
                         </div>
-                        <ul className="space-y-4 font-mono text-sm text-white/60">
+                        <ul className="space-y-4 font-mono text-sm text-ink/65">
                             {evidence.map((e) => (
                                 <li key={e}>
                                     <span className="text-primary mr-3">→</span>
@@ -210,35 +229,39 @@ export default function AuditFunnelPage() {
                         </ul>
                     </Reveal>
                     <Reveal delay={0.1}>
-                        <div className="border border-white/15 bg-[#050505] p-10 h-full flex flex-col justify-center">
-                            <p className="font-mono text-[10px] uppercase tracking-[0.3em] text-primary mb-8">
-                                From a live deployment
-                            </p>
-                            <div className="font-display text-8xl leading-none mb-4">
-                                <Counter value={117423} />
-                            </div>
-                            <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-white/40 mb-8">
-                                mailbox items migrated — every one accounted for
-                            </p>
-                            <p className="text-white/55 leading-relaxed">
-                                Built for a professional services firm with zero tolerance for
-                                silent data loss. Resumable engine, per-folder run logs, every
-                                failure flagged for human review. This is the standard your
-                                workflow gets held to.
-                            </p>
+                        <div className="flex items-baseline gap-4 border-b border-ink/20 pb-5 mb-10">
+                            <span className="font-mono text-primary text-xs tracking-widest">03 /</span>
+                            <h2 className="font-display text-4xl tracking-[0.03em] leading-none">
+                                Already in production
+                            </h2>
+                        </div>
+                        <div className="border-t border-ink/15">
+                            {proof.map((p, i) => (
+                                <div
+                                    key={i}
+                                    className="flex items-center gap-8 py-6 border-b border-ink/10"
+                                >
+                                    <span className="font-display text-5xl text-ink min-w-32">
+                                        {p.stat}
+                                    </span>
+                                    <span className="font-mono text-[11px] uppercase tracking-[0.15em] text-ink/55 leading-relaxed">
+                                        {p.label}
+                                    </span>
+                                </div>
+                            ))}
                         </div>
                     </Reveal>
                 </div>
             </section>
 
             {/* Fit */}
-            <section className="px-6 py-24 border-t border-white/10">
-                <div className="max-w-7xl mx-auto grid md:grid-cols-2 border-t border-l border-white/10">
-                    <div className="border-b border-r border-white/10 p-10">
+            <section className="px-6 py-24 border-t border-ink/10">
+                <div className="max-w-7xl mx-auto grid md:grid-cols-2 border-t border-l border-ink/15">
+                    <div className="border-b border-r border-ink/15 p-10 bg-white">
                         <h3 className="font-mono text-[10px] uppercase tracking-[0.3em] text-primary mb-8">
                             This is for you if
                         </h3>
-                        <ul className="space-y-5 text-white/75">
+                        <ul className="space-y-5 text-ink/80">
                             {forYou.map((f) => (
                                 <li key={f} className="flex gap-4">
                                     <span className="font-mono text-primary shrink-0">→</span>
@@ -247,14 +270,14 @@ export default function AuditFunnelPage() {
                             ))}
                         </ul>
                     </div>
-                    <div className="border-b border-r border-white/10 p-10">
-                        <h3 className="font-mono text-[10px] uppercase tracking-[0.3em] text-white/35 mb-8">
+                    <div className="border-b border-r border-ink/15 p-10">
+                        <h3 className="font-mono text-[10px] uppercase tracking-[0.3em] text-ink/45 mb-8">
                             This is not for you if
                         </h3>
-                        <ul className="space-y-5 text-white/45">
+                        <ul className="space-y-5 text-ink/50">
                             {notForYou.map((f) => (
                                 <li key={f} className="flex gap-4">
-                                    <span className="font-mono text-white/30 shrink-0">✕</span>
+                                    <span className="font-mono text-ink/35 shrink-0">✕</span>
                                     {f}
                                 </li>
                             ))}
@@ -264,7 +287,7 @@ export default function AuditFunnelPage() {
             </section>
 
             {/* Book */}
-            <section id="book" className="px-6 py-28 border-t border-white/10 blueprint">
+            <section id="book" className="px-6 py-28 border-t border-ink/10 blueprint-light">
                 <div className="max-w-3xl mx-auto text-center">
                     <p className="font-mono text-primary text-[11px] uppercase tracking-[0.35em] mb-6">
                         The Ask
@@ -272,7 +295,7 @@ export default function AuditFunnelPage() {
                     <h2 className="font-display text-7xl md:text-8xl leading-[0.9] tracking-[0.02em] mb-6">
                         Ten minutes<span className="text-primary">.</span>
                     </h2>
-                    <p className="text-white/55 mb-12 max-w-xl mx-auto leading-relaxed">
+                    <p className="text-ink/60 mb-12 max-w-xl mx-auto leading-relaxed">
                         Worst case, you leave with a free audit one-pager naming your highest-ROI
                         AI workflow. Best case, that workflow is in production 30 days later.
                     </p>
@@ -280,7 +303,7 @@ export default function AuditFunnelPage() {
                 </div>
             </section>
 
-            <footer className="px-6 py-8 border-t border-white/10 text-center font-mono text-[10px] uppercase tracking-[0.2em] text-white/30">
+            <footer className="px-6 py-8 border-t border-ink/10 text-center font-mono text-[10px] uppercase tracking-[0.2em] text-ink/40">
                 © 2026 Ai Dynamic Advisory ·{" "}
                 <Link href="/" className="hover:text-primary transition-colors">
                     Main site

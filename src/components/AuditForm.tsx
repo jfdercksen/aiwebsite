@@ -42,10 +42,10 @@ export default function AuditForm() {
 
     if (status === "success") {
         return (
-            <div className="border border-primary/50 bg-[#050505] p-10 text-center">
+            <div className="border border-primary/60 bg-white p-10 text-center text-ink shadow-[8px_8px_0_rgba(23,21,15,0.08)]">
                 <CheckCircle2 className="w-12 h-12 text-primary mx-auto mb-4" />
                 <h3 className="text-2xl font-bold mb-2">Request received.</h3>
-                <p className="text-white/60">
+                <p className="text-ink/60">
                     We&apos;ll be in touch within one business day to lock in your 10-minute audit call.
                 </p>
             </div>
@@ -53,10 +53,10 @@ export default function AuditForm() {
     }
 
     const inputClass =
-        "w-full bg-transparent border border-white/15 px-4 py-3.5 text-white font-mono text-sm placeholder-white/30 focus:outline-none focus:border-primary transition-colors";
+        "w-full bg-paper border border-ink/20 px-4 py-3.5 text-ink font-mono text-sm placeholder-ink/35 focus:outline-none focus:border-primary transition-colors";
 
     return (
-        <form onSubmit={handleSubmit} className="border border-white/15 bg-[#050505] p-8 md:p-10 space-y-4 text-left">
+        <form onSubmit={handleSubmit} className="border border-ink/25 bg-white p-8 md:p-10 space-y-4 text-left text-ink shadow-[8px_8px_0_rgba(23,21,15,0.08)]">
             <div className="grid md:grid-cols-2 gap-4">
                 <input
                     className={inputClass}
@@ -130,7 +130,7 @@ export default function AuditForm() {
             <button
                 type="submit"
                 disabled={status === "submitting"}
-                className="w-full bg-primary text-black font-mono font-bold text-sm uppercase tracking-widest px-6 py-4 flex items-center justify-center gap-2 hover:bg-secondary transition-colors disabled:opacity-50"
+                className="w-full bg-primary text-white font-mono font-bold text-sm uppercase tracking-widest px-6 py-4 flex items-center justify-center gap-2 hover:bg-ink transition-colors disabled:opacity-50"
             >
                 {status === "submitting" ? "Sending…" : "Book My 10-Minute Audit Call"}
                 <ArrowRight className="w-5 h-5" />
@@ -140,7 +140,7 @@ export default function AuditForm() {
                     Something went wrong — please try again or email ai@aiautomations.co.za.
                 </p>
             )}
-            <p className="font-mono text-white/30 text-[10px] uppercase tracking-[0.15em] text-center">
+            <p className="font-mono text-ink/40 text-[10px] uppercase tracking-[0.15em] text-center">
                 10 minutes. No deck, no obligation. You leave with an audit one-pager either way.
             </p>
         </form>
