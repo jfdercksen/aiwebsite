@@ -70,8 +70,8 @@ export default function Footer() {
                 <div className="max-w-7xl mx-auto mt-16 pt-8 border-t border-ink/15 flex flex-col md:flex-row justify-between items-center gap-4 font-mono text-[10px] uppercase tracking-[0.2em] text-ink/35">
                     <div>© 2026 Ai Dynamic Advisory — All rights reserved</div>
                     <div className="flex gap-8">
-                        <a href="#" className="hover:text-primary transition-colors">Privacy</a>
-                        <a href="#" className="hover:text-primary transition-colors">Terms</a>
+                        <Link href="/privacy" className="hover:text-primary transition-colors">Privacy</Link>
+                        <Link href="/terms" className="hover:text-primary transition-colors">Terms</Link>
                     </div>
                 </div>
             </div>
