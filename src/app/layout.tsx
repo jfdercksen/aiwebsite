@@ -12,7 +12,10 @@ const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "sw
 const bebasNeue = Bebas_Neue({ weight: "400", subsets: ["latin"], variable: "--font-bebas-neue", display: "swap" });
 const jetbrainsMono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-jetbrains-mono", display: "swap" });
 
-const gaId = process.env.NEXT_PUBLIC_GA_ID;
+// Google tag for the "aiautomations.co.za" Analytics property (public value, visible in page source).
+const gaId = process.env.NEXT_PUBLIC_GA_ID ?? "GTM-MFGJT9W6";
+const isGtm = gaId.startsWith("GTM-");
+const tagSrc = `https://www.googletagmanager.com/${isGtm ? "gtm.js" : "gtag/js"}?id=${gaId}`;
 
 export const metadata: Metadata = {
     metadataBase: new URL(site.url),
@@ -62,9 +65,9 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
                 <LayoutWrapper menu={menu}>{children}</LayoutWrapper>
                 {gaId && (
                     <>
-                        <Script src={`https://www.googletagmanager.com/gtag/js?id=${gaId}`} strategy="afterInteractive" />
+                        <Script src={tagSrc} strategy="afterInteractive" />
                         <Script id="ga4" strategy="afterInteractive">
-                            {`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','${gaId}');`}
+                            {`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());${isGtm ? "" : `gtag('config','${gaId}');`}`}
                         </Script>
                     </>
                 )}
