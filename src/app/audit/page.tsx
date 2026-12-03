@@ -6,34 +6,35 @@ import Counter from "@/components/fde/Counter";
 import Reveal from "@/components/fde/Reveal";
 
 export const metadata: Metadata = {
-    title: "One Workflow. 30 Days. In Production. | Ai Dynamic Advisory",
+    title: "The 30-Day AI Deployment: One Workflow, In Production",
     description:
-        "We embed a forward-deployed AI engineer in your business and take one workflow from mess to measured production system in 30 days. It starts with a 10-minute audit call.",
+        "We embed a forward deployed AI engineer in your business and take one workflow to a measured production system in 30 days. Starts with a free 10-minute call.",
+    alternates: { canonical: "/audit" },
 };
 
 const checkpoints = [
     {
         day: "00",
         title: "The 10-minute audit call",
-        body: "You tell us which workflow costs the most time or money. We trace it with you — who touches it, what systems it crosses, what a failure costs. Then we pick the target and scope the engagement.",
+        body: "You tell us which workflow costs the most time or money. We trace it with you, who touches it, what systems it crosses, what a failure costs. Then we pick the target and scope the engagement.",
         artifact: "AUDIT ONE-PAGER",
     },
     {
         day: "07",
         title: "Working agent",
-        body: "A working agent runs your actual workflow on your actual data — not a demo dataset. You watch it process real items end to end and see exactly where it's strong and where it isn't yet.",
+        body: "A working agent runs your actual workflow on your actual data, not a demo dataset. You watch it process real items end to end and see exactly where it's strong and where it isn't yet.",
         artifact: "LIVE RUN + READABLE RUN LOG",
     },
     {
         day: "14",
         title: "Recoverable system",
-        body: "The agent becomes a system: retries, failure handling, resumability, and human checkpoints at the steps that need judgement. When something goes wrong, it's flagged and queued — never silently dropped.",
+        body: "The agent becomes a system: retries, failure handling, resumability, and human checkpoints at the steps that need judgement. When something goes wrong, it's flagged and queued, never silently dropped.",
         artifact: "FAILURE MAP + HUMAN CHECKPOINTS",
     },
     {
         day: "21",
         title: "Evaluated system",
-        body: "We run the eval suite: pass rates against real cases, failure categories, cost per run. This is the step almost everyone skips — and the reason most AI pilots never earn trust.",
+        body: "We run the eval suite: pass rates against real cases, failure categories, cost per run. This is the step almost everyone skips, and the reason most AI pilots never earn trust.",
         artifact: "EVAL REPORT",
     },
     {
@@ -46,9 +47,9 @@ const checkpoints = [
 
 const evidence = [
     "The running system, deployed in your environment",
-    "Run logs — every item processed, skipped or flagged, accounted for",
+    "Run logs, every item processed, skipped or flagged, accounted for",
     "Eval report with pass rates and failure categories",
-    "Cost per run, measured — not estimated",
+    "Cost per run, measured, not estimated",
     "Rollback plan and human-override controls",
     "Roadmap for the next workflow, priced against proven ROI",
 ];
@@ -56,11 +57,11 @@ const evidence = [
 const proof = [
     {
         stat: <Counter value={117423} />,
-        label: "mailbox items migrated for a legal archive — every one accounted for",
+        label: "mailbox items migrated for a legal archive, every one accounted for",
     },
     {
         stat: <Counter value={4117} />,
-        label: "regulatory alerts parsed and mapped to primary sources — zero failures",
+        label: "regulatory alerts parsed and mapped to primary sources, zero failures",
     },
     {
         stat: "19",
@@ -87,7 +88,7 @@ const notForYou = [
 export default function AuditFunnelPage() {
     return (
         <div className="bg-paper text-ink">
-            {/* Minimal top bar — no nav, this is a funnel */}
+            {/* Minimal top bar, no nav, this is a funnel */}
             <header className="border-b border-ink/15">
                 <div className="px-6 py-4 flex justify-between items-center max-w-7xl mx-auto">
                     <Link href="/" className="flex items-baseline gap-3">
@@ -122,7 +123,7 @@ export default function AuditFunnelPage() {
                             Every company can now buy intelligence. The advantage is where, how and
                             why it&apos;s deployed. We embed a forward-deployed AI engineer in your
                             business and take one workflow from mess to measured production
-                            system — in 30 days.
+                            system, in 30 days.
                         </p>
                         <a
                             href="#book"
@@ -134,7 +135,7 @@ export default function AuditFunnelPage() {
                     <Reveal delay={0.2}>
                         <RunLog />
                         <p className="font-mono text-[10px] uppercase tracking-[0.25em] text-ink/40 mt-3 text-right">
-                            Actual run log — live client deployment
+                            Actual run log, live client deployment
                         </p>
                     </Reveal>
                 </div>
@@ -164,8 +165,8 @@ export default function AuditFunnelPage() {
                                 stack, and stay accountable until the run logs prove it works.
                             </p>
                             <p className="text-ink font-bold">
-                                That is the job we do. It has a name — forward-deployed
-                                engineering — and a fixed shape: audit, build, evaluate, deploy. In
+                                That is the job we do. It has a name, forward-deployed
+                                engineering, and a fixed shape: audit, build, evaluate, deploy. In
                                 30 days.
                             </p>
                         </div>

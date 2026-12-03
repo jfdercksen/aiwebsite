@@ -2,8 +2,9 @@ import type { Metadata } from "next";
 import LegalPage from "@/components/LegalPage";
 
 export const metadata: Metadata = {
-    title: "Privacy Policy | Ai Dynamic Advisory",
+    title: "Privacy Policy",
     description: "How Ai Dynamic Advisory and its Vibe app collect, use and protect your information.",
+    alternates: { canonical: "/privacy" },
 };
 
 const CONTACT = "johan@aiautomations.co.za";
@@ -20,7 +21,7 @@ export default function PrivacyPage() {
                     body: (
                         <p>
                             Ai Dynamic Advisory (AiDa) is a South African company at 128 Oxford Street, Ferndale,
-                            Sandton, Gauteng, 2194. This policy covers this website (aiautomations.co.za) and Vibe,
+                            Randburg, Gauteng, 2194. This policy covers this website (aiautomations.co.za) and Vibe,
                             our content automation app. Questions go to{" "}
                             <a href={`mailto:${CONTACT}`}>{CONTACT}</a>. We process personal information in line
                             with the Protection of Personal Information Act (POPIA).

@@ -1,64 +1,74 @@
-import type { Metadata } from "next";
-import { Inter, Outfit } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import { Inter, Bebas_Neue, JetBrains_Mono } from "next/font/google";
+import Script from "next/script";
 import "./globals.css";
+import LayoutWrapper from "@/components/LayoutWrapper";
+import JsonLd from "@/components/site/JsonLd";
+import { organizationSchema, websiteSchema } from "@/lib/schema";
+import { site } from "@/lib/site";
+import { services, industries, products } from "@/content";
 
-const inter = Inter({
-  subsets: ["latin"],
-  variable: "--font-inter",
-  display: "swap",
-});
+const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
+const bebasNeue = Bebas_Neue({ weight: "400", subsets: ["latin"], variable: "--font-bebas-neue", display: "swap" });
+const jetbrainsMono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-jetbrains-mono", display: "swap" });
 
-const outfit = Outfit({
-  subsets: ["latin"],
-  variable: "--font-outfit",
-  display: "swap",
-});
-
-import { Bebas_Neue, DM_Sans, JetBrains_Mono } from "next/font/google";
-
-const bebasNeue = Bebas_Neue({
-  weight: "400",
-  subsets: ["latin"],
-  variable: "--font-bebas-neue",
-  display: "swap",
-});
-
-const dmSans = DM_Sans({
-  subsets: ["latin"],
-  variable: "--font-dm-sans",
-  display: "swap",
-});
-
-const jetbrainsMono = JetBrains_Mono({
-  subsets: ["latin"],
-  variable: "--font-jetbrains-mono",
-  display: "swap",
-});
+const gaId = process.env.NEXT_PUBLIC_GA_ID;
 
 export const metadata: Metadata = {
-  title: "Ai Dynamic Advisory | Forward-Deployed AI Engineering",
-  description: "We embed forward-deployed AI engineers in medium and enterprise businesses — taking one workflow at a time from audit to trusted production system, with the evidence to prove it works.",
-  icons: {
-    icon: "/favicon.png",
-  },
+    metadataBase: new URL(site.url),
+    title: {
+        default: "AI Automation South Africa | Ai Dynamic Advisory",
+        template: "%s | Ai Dynamic Advisory",
+    },
+    description: site.description,
+    applicationName: site.name,
+    openGraph: {
+        type: "website",
+        siteName: site.name,
+        locale: "en_ZA",
+        url: "/",
+        title: "AI Automation South Africa | Ai Dynamic Advisory",
+        description: site.description,
+    },
+    twitter: { card: "summary_large_image" },
+    robots: { index: true, follow: true, googleBot: { "max-image-preview": "large", "max-snippet": -1 } },
+    verification: {
+        google: process.env.NEXT_PUBLIC_GSC_VERIFICATION,
+        other: process.env.NEXT_PUBLIC_BING_VERIFICATION
+            ? { "msvalidate.01": process.env.NEXT_PUBLIC_BING_VERIFICATION }
+            : undefined,
+    },
 };
 
-import LayoutWrapper from "@/components/LayoutWrapper";
+export const viewport: Viewport = { themeColor: "#f5f4ef" };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
-  return (
-    <html
-      lang="en"
-      className={`${inter.variable} ${outfit.variable} ${bebasNeue.variable} ${dmSans.variable} ${jetbrainsMono.variable}`}
-      suppressHydrationWarning
-    >
-      <body className="antialiased" suppressHydrationWarning>
-        <LayoutWrapper>{children}</LayoutWrapper>
-      </body>
-    </html>
-  );
+const links = (base: string, list: { slug: string; nav: string }[]) =>
+    list.map((p) => ({ name: p.nav, href: `${base}/${p.slug}` }));
+
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+    const menu = {
+        services: links("/services", services),
+        industries: links("/industries", industries),
+        products: links("/products", products),
+    };
+    return (
+        <html
+            lang="en-ZA"
+            className={`${inter.variable} ${bebasNeue.variable} ${jetbrainsMono.variable}`}
+            suppressHydrationWarning
+        >
+            <body className="antialiased" suppressHydrationWarning>
+                <JsonLd data={[organizationSchema(), websiteSchema()]} />
+                <LayoutWrapper menu={menu}>{children}</LayoutWrapper>
+                {gaId && (
+                    <>
+                        <Script src={`https://www.googletagmanager.com/gtag/js?id=${gaId}`} strategy="afterInteractive" />
+                        <Script id="ga4" strategy="afterInteractive">
+                            {`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','${gaId}');`}
+                        </Script>
+                    </>
+                )}
+            </body>
+        </html>
+    );
 }

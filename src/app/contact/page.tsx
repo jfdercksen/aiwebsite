@@ -1,70 +1,64 @@
-"use client";
+import type { Metadata } from "next";
+import AuditForm from "@/components/AuditForm";
+import JsonLd from "@/components/site/JsonLd";
+import Breadcrumbs from "@/components/site/Breadcrumbs";
+import { breadcrumbSchema } from "@/lib/schema";
+import { site } from "@/lib/site";
 
-import { motion } from "framer-motion";
-import { Mail, Phone, MapPin } from "lucide-react";
-import LeadForm from "@/components/services/LeadForm";
+export const metadata: Metadata = {
+    title: "Contact Us: Book a Free 10-Minute AI Audit",
+    description:
+        "Talk to Ai Dynamic Advisory in Randburg, Johannesburg. Book a free 10-minute audit call and get a one-page plan for the workflow that costs you the most.",
+    alternates: { canonical: "/contact" },
+};
+
+const trail = [
+    { name: "Home", path: "/" },
+    { name: "Contact", path: "/contact" },
+];
 
 export default function ContactPage() {
+    const a = site.address;
     return (
-        <div className="min-h-screen pt-32 pb-20 px-6 bg-black text-white">
-            <div className="max-w-7xl mx-auto">
-                <div className="grid lg:grid-cols-2 gap-20">
-                    {/* Info Side */}
-                    <motion.div
-                        initial={{ opacity: 0, x: -30 }}
-                        animate={{ opacity: 1, x: 0 }}
-                        transition={{ duration: 0.8 }}
-                    >
-                        <div className="flex items-center gap-2 mb-6">
-                            <span className="w-2 h-2 rounded-full bg-primary animate-pulse" />
-                            <span className="text-primary font-bold tracking-[0.3em] uppercase text-xs">Let's Connect</span>
-                        </div>
-                        <h1 className="text-5xl md:text-8xl font-black mb-10 leading-[0.9] tracking-tight">
-                            Build the <br />
-                            <span className="text-primary italic">Future</span>
-                        </h1>
-                        <p className="text-white/40 text-lg leading-relaxed mb-12 font-light max-w-md">
-                            Ready to automate your workflows or need a custom AI strategy?
-                            Reach out and let's start a conversation about your digital evolution.
-                        </p>
-
-                        <div className="space-y-10">
-                            {[
-                                { icon: Mail, label: "Email Us", value: "ai@aiautomations.co.za", color: "text-primary" },
-                                { icon: Phone, label: "Call Us", value: "087 808 3454", color: "text-primary" },
-                                { icon: MapPin, label: "Office", value: "128 Oxford street, Ferndale, Sandton, 2194", color: "text-primary" }
-                            ].map((item, i) => (
-                                <div key={i} className="flex items-center gap-8 group">
-                                    <div className="w-16 h-16 rounded-2xl bg-white/5 flex items-center justify-center group-hover:bg-primary/10 transition-colors">
-                                        <item.icon className={`${item.color} w-6 h-6`} />
+        <div className="bg-paper text-ink">
+            <JsonLd data={breadcrumbSchema(trail)} />
+            <section className="blueprint-light px-6 pt-32 md:pt-40 pb-24">
+                <div className="max-w-7xl mx-auto">
+                    <Breadcrumbs trail={trail} />
+                    <div className="grid lg:grid-cols-[1fr_1.1fr] gap-14 mt-8 items-start">
+                        <div>
+                            <p className="font-mono text-primary text-[11px] uppercase tracking-[0.3em] mb-6">Contact</p>
+                            <h1 className="font-display leading-[0.92] tracking-[0.01em] text-[clamp(3.2rem,7vw,6rem)]">
+                                Book a free
+                                <br />
+                                10-minute audit
+                            </h1>
+                            <p className="text-ink/70 text-lg leading-relaxed mt-8 max-w-lg">
+                                Tell us which workflow eats the most time or money. Within one business day you get a
+                                one-page audit: what we would automate first, roughly what it saves, and how we would
+                                prove it works. No deck and no obligation.
+                            </p>
+                            <dl className="mt-12 border-t border-ink/20 font-mono text-sm">
+                                {[
+                                    ["Email", <a key="e" href={`mailto:${site.email}`} className="hover:text-primary">{site.email}</a>],
+                                    ["Phone", <a key="p" href={`tel:${site.phoneIntl}`} className="hover:text-primary">{site.phone}</a>],
+                                    ["Office", `${a.street}, ${a.locality}, ${a.region}, ${a.postalCode}`],
+                                    ["Hours", "Monday to Friday, 08:00 to 17:00"],
+                                    ["We work", "On site in Gauteng, remote across South Africa"],
+                                ].map(([k, v]) => (
+                                    <div key={k as string} className="grid grid-cols-[110px_1fr] gap-4 py-4 border-b border-ink/10">
+                                        <dt className="text-[10px] uppercase tracking-[0.25em] text-ink/45 pt-0.5">{k}</dt>
+                                        <dd className="text-ink/80">{v}</dd>
                                     </div>
-                                    <div>
-                                        <div className="text-xs text-white/20 uppercase font-black tracking-widest mb-1">{item.label}</div>
-                                        <div className="text-xl font-medium group-hover:text-primary transition-colors">{item.value}</div>
-                                    </div>
-                                </div>
-                            ))}
+                                ))}
+                            </dl>
                         </div>
-                    </motion.div>
-
-                    {/* Form Side */}
-                    <motion.div
-                        initial={{ opacity: 0, x: 30 }}
-                        animate={{ opacity: 1, x: 0 }}
-                        className="p-10 md:p-16 rounded-[40px] glass border-white/5 relative overflow-hidden h-fit"
-                    >
-                        <div className="absolute top-0 right-0 w-64 h-64 bg-primary/5 blur-[100px] pointer-events-none" />
-                        <div className="relative z-10">
-                            <LeadForm
-                                serviceName="General Inquiry (Contact Page)"
-                                title="Send a Message"
-                                description="Tell us about your project and we'll get back to you shortly."
-                                showServiceSelect={false}
-                            />
+                        <div id="book">
+                            <AuditForm />
                         </div>
-                    </motion.div>
+                    </div>
                 </div>
-            </div>
+            </section>
         </div>
     );
 }

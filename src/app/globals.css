@@ -13,8 +13,8 @@
   --color-background: #000000;
   --color-glass: rgba(15, 15, 15, 0.6);
 
-  --font-heading: "Outfit", var(--font-geist-sans);
-  --font-body: "Inter", var(--font-geist-sans);
+  --font-heading: var(--font-inter), system-ui, sans-serif;
+  --font-body: var(--font-inter), system-ui, sans-serif;
   --font-display: var(--font-bebas-neue), "Arial Narrow", sans-serif;
   --font-mono: var(--font-jetbrains-mono), ui-monospace, "Courier New", monospace;
 
@@ -47,8 +47,8 @@
 }
 
 :root {
-  --background: #000000;
-  --foreground: #ededed;
+  --background: #f5f4ef;
+  --foreground: #17150f;
 }
 
 html {
@@ -63,19 +63,21 @@ body {
   overflow-x: hidden;
 }
 
-h1,
-h2,
-h3,
-h4,
-h5,
-h6 {
-  font-family: var(--font-heading);
-  letter-spacing: -0.02em;
+@layer base {
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-heading);
+    letter-spacing: -0.02em;
+  }
 }
 
 ::selection {
   background: #ff4d00;
-  color: #000000;
+  color: #ffffff;
 }
 
 .glass {

@@ -4,15 +4,18 @@ import { usePathname } from "next/navigation";
 import Navbar from "./Navbar";
 import Footer from "./Footer";
 
-export default function LayoutWrapper({ children }: { children: React.ReactNode }) {
+export type MenuLink = { name: string; href: string };
+export type Menu = { services: MenuLink[]; industries: MenuLink[]; products: MenuLink[] };
+
+export default function LayoutWrapper({ children, menu }: { children: React.ReactNode; menu: Menu }) {
     const pathname = usePathname();
     const isFunnel = pathname.startsWith("/audit");
 
     return (
         <>
-            {!isFunnel && <Navbar />}
+            {!isFunnel && <Navbar menu={menu} />}
             <main>{children}</main>
-            {!isFunnel && <Footer />}
+            {!isFunnel && <Footer menu={menu} />}
         </>
     );
 }

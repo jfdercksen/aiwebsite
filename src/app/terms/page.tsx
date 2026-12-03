@@ -3,8 +3,9 @@ import Link from "next/link";
 import LegalPage from "@/components/LegalPage";
 
 export const metadata: Metadata = {
-    title: "Terms of Service | Ai Dynamic Advisory",
+    title: "Terms of Service",
     description: "Terms for using the Ai Dynamic Advisory website and the Vibe app.",
+    alternates: { canonical: "/terms" },
 };
 
 const CONTACT = "johan@aiautomations.co.za";

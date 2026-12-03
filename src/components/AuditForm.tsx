@@ -114,9 +114,10 @@ export default function AuditForm() {
                     <option value="" disabled>
                         Company size
                     </option>
-                    <option value="11-50">11 – 50 employees</option>
-                    <option value="51-200">51 – 200 employees</option>
-                    <option value="201-1000">201 – 1 000 employees</option>
+                    <option value="1-10">1 to 10 employees</option>
+                    <option value="11-50">11 to 50 employees</option>
+                    <option value="51-200">51 to 200 employees</option>
+                    <option value="201-1000">201 to 1 000 employees</option>
                     <option value="1000+">1 000+ employees</option>
                 </select>
             </div>
@@ -132,12 +133,12 @@ export default function AuditForm() {
                 disabled={status === "submitting"}
                 className="w-full bg-primary text-white font-mono font-bold text-sm uppercase tracking-widest px-6 py-4 flex items-center justify-center gap-2 hover:bg-ink transition-colors disabled:opacity-50"
             >
-                {status === "submitting" ? "Sending…" : "Book My 10-Minute Audit Call"}
+                {status === "submitting" ? "Sending..." : "Book My 10-Minute Audit Call"}
                 <ArrowRight className="w-5 h-5" />
             </button>
             {status === "error" && (
-                <p className="text-red-400 text-sm text-center">
-                    Something went wrong — please try again or email ai@aiautomations.co.za.
+                <p className="text-red-700 text-sm text-center">
+                    Something went wrong, please try again or email ai@aiautomations.co.za.
                 </p>
             )}
             <p className="font-mono text-ink/40 text-[10px] uppercase tracking-[0.15em] text-center">
