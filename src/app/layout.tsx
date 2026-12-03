@@ -37,9 +37,11 @@ export const metadata: Metadata = {
     robots: { index: true, follow: true, googleBot: { "max-image-preview": "large", "max-snippet": -1 } },
     verification: {
         google: process.env.NEXT_PUBLIC_GSC_VERIFICATION,
-        other: process.env.NEXT_PUBLIC_BING_VERIFICATION
-            ? { "msvalidate.01": process.env.NEXT_PUBLIC_BING_VERIFICATION }
-            : undefined,
+        // Bing Webmaster Tools site verification (public value, must stay to remain verified).
+        other: {
+            "msvalidate.01":
+                process.env.NEXT_PUBLIC_BING_VERIFICATION ?? "CE36E0E335D9CD619AA0C5E66829581B",
+        },
     },
 };
 
