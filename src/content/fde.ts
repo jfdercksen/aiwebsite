@@ -16,7 +16,7 @@ export const fde: LandingPage = {
     ],
     eyebrow: "How we work / FDE",
     h1: "Forward deployed engineering: an engineer inside your business, shipping working systems",
-    lead: "Forward deployed engineering means an engineer works inside your business, close to the real workflow, and ships working systems rather than recommendations. AiDa brings that model to mid-sized South African businesses: one engineer who advises, plans and builds, then runs what was built and proves it in numbers. You keep your data, brand and results.",
+    lead: "Forward deployed engineering means an engineer works inside your business, close to the real workflow, and ships working systems rather than recommendations. AiDa brings that model to mid-sized South African businesses: one engineer who advises, plans and builds, then runs what was built and proves it in numbers. It all rests on a company brain, one connected memory of how your business runs. You keep your data, brand and results.",
     summary:
         "One embedded engineer who advises, plans, builds and runs your AI systems, and proves the result in numbers.",
     problemsTitle: "Why AI projects stall in mid-sized businesses",
@@ -68,7 +68,7 @@ export const fde: LandingPage = {
     steps: [
         {
             title: "Audit and baseline",
-            body: "We sit with the workflow, measure how long it takes, how often it fails and what it costs, and agree the baseline we will be judged against.",
+            body: "We sit with the workflow, measure how long it takes, how often it fails and what it costs, and agree the baseline we will be judged against. What we learn is written into your company brain, which every later stage works from.",
         },
         {
             title: "Roadmap",
@@ -119,6 +119,10 @@ export const fde: LandingPage = {
         "Every engagement starts with a free 10-minute audit call and a one-page audit. The first build is usually The 30-day deployment: one workflow, live in production with run logs and an evidence pack. After that, work is scoped and priced against the manual cost of the workflow being replaced, with a fixed scope per sprint and a monthly managed-service fee for running it. We do not publish rand amounts.",
     faqs: [
         {
+            q: "What is the company brain in a forward deployed engagement?",
+            a: "The company brain is the connected memory our engineer builds from the first day: your clients, projects, systems, decisions, people and rules, written down once and linked together. The roadmap is read from it, each system we build writes back to it, and the daily briefings and reports come out of it. It is why month four is as well informed as week one.",
+        },
+        {
             q: "What is a forward deployed engineer?",
             a: "A forward deployed engineer is an engineer who works inside the customer's business, close to the real workflow, and ships working systems rather than recommendations. They talk to the people doing the work, decide what to build with the business, then build, connect and run it. The role combines consulting, product management and engineering in one person.",
         },
@@ -140,7 +144,7 @@ export const fde: LandingPage = {
         },
     ],
     related: [
-        "/services/ai-automation",
+        "/company-brain",
         "/audit",
         "/work",
         "/insights/what-is-a-forward-deployed-engineer",

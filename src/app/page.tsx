@@ -1,13 +1,14 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import AuditForm from "@/components/AuditForm";
-import RunLog from "@/components/fde/RunLog";
+import BrainGraph from "@/components/brain/BrainGraph";
 import Counter from "@/components/fde/Counter";
 import Reveal from "@/components/fde/Reveal";
 import SectionHead from "@/components/fde/SectionHead";
 import JsonLd from "@/components/site/JsonLd";
 import { faqSchema } from "@/lib/schema";
 import { services, industries, products, work, articles } from "@/content";
+import { brainGroups, type BrainGroup } from "@/content/brain";
 
 export const metadata: Metadata = {
     title: { absolute: "AI Automation South Africa | Ai Dynamic Advisory" },
@@ -20,7 +21,7 @@ const stages = [
     {
         index: "01",
         title: "Audit and baseline",
-        body: "It starts with a free 10-minute call. We map the workflow, cost the manual effort and record today's numbers, so there is something honest to measure against later.",
+        body: "It starts with a free 10-minute call. We map the workflow, cost the manual effort and record today's numbers, so there is something honest to measure against later. What we learn becomes the start of your company brain.",
         artifact: "Audit one-pager",
     },
     {
@@ -52,6 +53,10 @@ const ledger = [
 ];
 
 const faqs = [
+    {
+        q: "What is a company brain?",
+        a: "A company brain is one connected memory for your business: clients, projects, systems, decisions, people and rules, written down once and linked together. Our engineer builds it from the first day of an engagement, and every AI agent and automation we run for you works from it, so nothing starts from a blank page.",
+    },
     {
         q: "What is AI automation, in plain terms?",
         a: "AI automation is software that does a repeatable piece of office work for you: replying to a new lead, capturing an invoice, updating the CRM, producing a report. Unlike older automation it can read free text, documents and messages, so it handles the messy parts. A person still approves the steps that need judgement.",
@@ -122,8 +127,8 @@ export default function HomePage() {
                             <span className="text-ink/35">Built and run for you.</span>
                         </h1>
                         <p className="text-ink/65 text-lg max-w-xl mt-8 mb-10 leading-relaxed">
-                            One engineer works inside your business, takes a slow, expensive workflow from audit to
-                            a live system, connects it to the tools you already use, and proves the result in
+                            One engineer works inside your business, builds a brain that knows how it runs, then
+                            takes a slow, expensive workflow from audit to a live system and proves the result in
                             numbers.
                         </p>
                         <div className="flex flex-col sm:flex-row gap-4">
@@ -134,19 +139,19 @@ export default function HomePage() {
                                 Book a free 10-minute audit
                             </Link>
                             <Link
-                                href="/work"
+                                href="/company-brain"
                                 className="border border-ink/30 font-mono text-sm uppercase tracking-widest px-8 py-4 text-center text-ink/70 hover:border-ink hover:text-ink transition-colors"
                             >
-                                See what we have built
+                                See the company brain
                             </Link>
                         </div>
                     </div>
-                    <Reveal delay={0.2}>
-                        <RunLog />
+                    <div>
+                        <BrainGraph compact />
                         <p className="font-mono text-[10px] uppercase tracking-[0.25em] text-ink/45 mt-3 text-right">
-                            Actual run log from a live client deployment
+                            A company brain. Modelled on our own, names removed. Drag it.
                         </p>
-                    </Reveal>
+                    </div>
                 </div>
 
                 <div className="max-w-7xl mx-auto mt-20 grid grid-cols-2 md:grid-cols-4 border-y border-ink/20 md:divide-x divide-ink/20 bg-paper/80">
@@ -178,10 +183,69 @@ export default function HomePage() {
                 </div>
             </section>
 
+            {/* The brain */}
+            <section id="brain" className="px-6 py-28 bg-ink text-paper">
+                <div className="max-w-7xl mx-auto grid lg:grid-cols-[1fr_1.2fr] gap-14">
+                    <Reveal>
+                        <p className="font-mono text-primary text-[11px] uppercase tracking-[0.3em] mb-6">
+                            01 / The company brain
+                        </p>
+                        <h2 className="font-display text-5xl md:text-6xl leading-[0.95] tracking-[0.02em]">
+                            Your business,
+                            <br />
+                            in one connected
+                            <br />
+                            memory.
+                        </h2>
+                        <p className="text-paper/60 mt-6 max-w-md leading-relaxed">
+                            This is what forward deployed engineering leaves behind. From the first day our engineer
+                            writes down how your business runs, once, as linked facts: clients, projects, systems,
+                            decisions, people and rules. Every AI agent and automation we build for you works from
+                            it, so nothing starts from a blank page.
+                        </p>
+                        <div className="flex flex-col sm:flex-row gap-4 mt-9">
+                            <Link
+                                href="#book"
+                                className="bg-primary text-white font-mono font-bold text-sm uppercase tracking-widest px-8 py-4 text-center hover:bg-paper hover:text-ink transition-colors"
+                            >
+                                Get a brain for your business
+                            </Link>
+                            <Link
+                                href="/company-brain"
+                                className="border border-paper/40 font-mono text-sm uppercase tracking-widest px-8 py-4 text-center hover:bg-paper hover:text-ink transition-colors"
+                            >
+                                Explore the brain →
+                            </Link>
+                        </div>
+                    </Reveal>
+                    <Reveal delay={0.1}>
+                        <div className="border-t border-paper/20">
+                            {(Object.keys(brainGroups) as BrainGroup[])
+                                .filter((g) => g !== "core")
+                                .map((g) => (
+                                    <div
+                                        key={g}
+                                        className="grid md:grid-cols-[220px_1fr] gap-1 md:gap-4 py-4 border-b border-paper/10 items-baseline"
+                                    >
+                                        <span className="flex items-center gap-3 font-mono text-[11px] uppercase tracking-wider">
+                                            <span
+                                                className="w-2.5 h-2.5 rounded-full shrink-0"
+                                                style={{ background: brainGroups[g].color }}
+                                            />
+                                            {brainGroups[g].label}
+                                        </span>
+                                        <span className="text-paper/65 text-sm">{brainGroups[g].blurb}</span>
+                                    </div>
+                                ))}
+                        </div>
+                    </Reveal>
+                </div>
+            </section>
+
             {/* Services */}
             <section id="services" className="px-6 py-28">
                 <div className="max-w-7xl mx-auto">
-                    <SectionHead index="01" title="What we automate" note="Pick the problem that sounds like yours" />
+                    <SectionHead index="02" title="What we automate" note="Pick the problem that sounds like yours" />
                     <div className="grid md:grid-cols-2 lg:grid-cols-3 border-t border-l border-ink/15">
                         {services.map((s, i) => (
                             <Link
@@ -210,7 +274,7 @@ export default function HomePage() {
                 <div className="max-w-7xl mx-auto grid lg:grid-cols-[1fr_1.4fr] gap-14">
                     <Reveal>
                         <p className="font-mono text-primary text-[11px] uppercase tracking-[0.3em] mb-6">
-                            02 / Why it works
+                            03 / Why it works
                         </p>
                         <h2 className="font-display text-5xl md:text-6xl leading-[0.95] tracking-[0.02em]">
                             Most AI projects
@@ -255,7 +319,7 @@ export default function HomePage() {
             {/* Method */}
             <section id="process" className="px-6 py-28">
                 <div className="max-w-7xl mx-auto">
-                    <SectionHead index="03" title="How an engagement runs" note="Audit / Roadmap / Build / Operate" />
+                    <SectionHead index="04" title="How an engagement runs" note="Audit / Roadmap / Build / Operate" />
                     {stages.map((m, i) => (
                         <Reveal key={m.index} delay={i * 0.05}>
                             <div className="group grid md:grid-cols-[110px_1.2fr_auto] gap-6 md:gap-10 py-10 border-b border-ink/10 items-start">
@@ -284,7 +348,7 @@ export default function HomePage() {
             {/* Evidence */}
             <section className="px-6 py-28 border-t border-ink/10">
                 <div className="max-w-7xl mx-auto">
-                    <SectionHead index="04" title="The evidence" note="What you hold, not what you are told" />
+                    <SectionHead index="05" title="The evidence" note="What you hold, not what you are told" />
                     <div className="grid lg:grid-cols-2 gap-14 items-center">
                         <Reveal>
                             <p className="text-2xl md:text-3xl font-bold leading-snug mb-8 max-w-lg">
@@ -344,7 +408,7 @@ export default function HomePage() {
             {/* Work */}
             <section id="results" className="px-6 py-28">
                 <div className="max-w-7xl mx-auto">
-                    <SectionHead index="05" title="Deployments" note="Built, shipped, running" />
+                    <SectionHead index="06" title="Deployments" note="Built, shipped, running" />
                     {featured.map((d, i) => (
                         <Reveal key={d.slug} delay={Math.min(i * 0.04, 0.12)}>
                             <Link
@@ -383,7 +447,7 @@ export default function HomePage() {
                 <div className="max-w-7xl mx-auto grid lg:grid-cols-2 gap-16">
                     <div>
                         <p className="font-mono text-primary text-[11px] uppercase tracking-[0.3em] mb-6">
-                            06 / Industries
+                            07 / Industries
                         </p>
                         <h2 className="font-display text-5xl leading-none tracking-[0.02em] mb-8">Where we work</h2>
                         <div className="border-t border-paper/20">
@@ -404,7 +468,7 @@ export default function HomePage() {
                     </div>
                     <div>
                         <p className="font-mono text-primary text-[11px] uppercase tracking-[0.3em] mb-6">
-                            07 / Products
+                            08 / Products
                         </p>
                         <h2 className="font-display text-5xl leading-none tracking-[0.02em] mb-8">What we have built</h2>
                         <div className="border-t border-paper/20">
@@ -436,7 +500,7 @@ export default function HomePage() {
             {/* Insights */}
             <section className="px-6 py-28">
                 <div className="max-w-7xl mx-auto">
-                    <SectionHead index="08" title="Straight answers" note="From the people who build it" />
+                    <SectionHead index="09" title="Straight answers" note="From the people who build it" />
                     <div className="grid md:grid-cols-3 border-t border-l border-ink/15">
                         {latest.map((a) => (
                             <Link
@@ -466,7 +530,7 @@ export default function HomePage() {
             {/* FAQ */}
             <section id="faq" className="px-6 py-28 border-t border-ink/10">
                 <div className="max-w-4xl mx-auto">
-                    <SectionHead index="09" title="Questions" />
+                    <SectionHead index="10" title="Questions" />
                     {faqs.map((f) => (
                         <details key={f.q} className="ledger group border-b border-ink/10">
                             <summary className="cursor-pointer list-none flex justify-between items-center gap-6 py-6 hover:text-primary transition-colors">
@@ -484,7 +548,7 @@ export default function HomePage() {
             {/* Book */}
             <section id="book" className="px-6 py-28 blueprint-light border-t border-ink/10">
                 <div className="max-w-3xl mx-auto text-center">
-                    <p className="font-mono text-primary text-[11px] uppercase tracking-[0.3em] mb-6">10 / The ask</p>
+                    <p className="font-mono text-primary text-[11px] uppercase tracking-[0.3em] mb-6">11 / The ask</p>
                     <h2 className="font-display text-7xl md:text-8xl leading-[0.9] tracking-[0.02em] mb-6">
                         Ten minutes<span className="text-primary">.</span>
                     </h2>

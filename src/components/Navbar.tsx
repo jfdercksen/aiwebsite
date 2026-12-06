@@ -15,6 +15,7 @@ export default function Navbar({ menu }: { menu: Menu }) {
     const pathname = usePathname();
 
     const groups: Group[] = [
+        { name: "The Brain", href: "/company-brain" },
         { name: "Services", href: "/services", children: menu.services },
         { name: "Industries", href: "/industries", children: menu.industries },
         { name: "Products", href: "/products", children: menu.products },
@@ -32,7 +33,7 @@ export default function Navbar({ menu }: { menu: Menu }) {
     useEffect(() => setIsOpen(false), [pathname]);
 
     const top =
-        "text-[10px] font-mono font-bold uppercase tracking-[0.2em] text-ink/60 hover:text-primary transition-colors";
+        "text-[10px] font-mono font-bold uppercase tracking-[0.2em] text-ink/60 hover:text-primary transition-colors whitespace-nowrap";
 
     return (
         <header
@@ -46,7 +47,7 @@ export default function Navbar({ menu }: { menu: Menu }) {
                     AI DYNAMIC <span className="text-primary">ADVISORY</span>
                 </Link>
 
-                <ul className="hidden lg:flex items-center gap-7">
+                <ul className="hidden lg:flex items-center gap-5 xl:gap-7">
                     {groups.map((g) => (
                         <li key={g.name} className="relative group">
                             <Link href={g.href} className={cn(top, "flex items-center gap-1 py-2")}>
@@ -74,7 +75,7 @@ export default function Navbar({ menu }: { menu: Menu }) {
                     <li>
                         <Link
                             href="/contact"
-                            className="bg-primary text-white font-mono font-bold text-xs uppercase tracking-widest px-6 py-2.5 hover:bg-ink transition-colors"
+                            className="bg-primary text-white font-mono font-bold text-xs uppercase tracking-widest px-5 xl:px-6 py-2.5 hover:bg-ink transition-colors whitespace-nowrap"
                         >
                             Free 10-min audit
                         </Link>

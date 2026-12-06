@@ -70,6 +70,7 @@ export default function Footer({ menu }: { menu: Menu }) {
                         links={[
                             { name: "About us", href: "/about" },
                             { name: "Our work", href: "/work" },
+                            { name: "The company brain", href: "/company-brain" },
                             { name: "Forward deployed engineering", href: "/forward-deployed-engineering" },
                             { name: "The 30-day deployment", href: "/audit" },
                             { name: "Insights", href: "/insights" },

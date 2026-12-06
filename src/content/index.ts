@@ -14,6 +14,7 @@ const fixed: Record<string, string> = {
     "/work": "Our work",
     "/insights": "Insights",
     "/forward-deployed-engineering": "Forward deployed engineering",
+    "/company-brain": "The company brain",
     "/audit": "The 30-day deployment",
     "/about": "About us",
     "/contact": "Contact",
