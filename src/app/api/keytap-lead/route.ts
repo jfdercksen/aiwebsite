@@ -10,7 +10,6 @@ const RECEIVER_URL =
     process.env.LEADS_RECEIVER_URL ?? "https://leads.aimate.co.za/ingest/v1/leads/vibe-aida-keytap";
 const TIMEOUT_MS = 10_000;
 const utmKeys = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term"] as const;
-const businessTypes = ["Dealership", "Dealer group", "Workshop", "Other"];
 
 const clean = (v: unknown, max: number) => (typeof v === "string" ? v.trim().slice(0, max) : "");
 
@@ -28,14 +27,10 @@ export async function POST(req: NextRequest) {
     const name = clean(body.name, 100);
     const company = clean(body.companyName, 100);
     const phone = clean(body.phone, 30);
-    const businessType = clean(body.businessType, 30);
     const leadId = clean(body.leadId, 64);
 
     const phoneDigits = phone.replace(/\D/g, "");
     if (!name || !company || phoneDigits.length < 9 || phoneDigits.length > 15) {
-        return NextResponse.json({ ok: false, error: "missing_fields" }, { status: 400 });
-    }
-    if (!businessTypes.includes(businessType)) {
         return NextResponse.json({ ok: false, error: "missing_fields" }, { status: 400 });
     }
     // One id per form load, so a double tap on Send is one lead, not two.
@@ -65,7 +60,6 @@ export async function POST(req: NextRequest) {
                         full_name: name,
                         phone_number: phone,
                         company_name: company,
-                        business_type: businessType,
                         interest: "KeyTap demo",
                     },
                     tracking,

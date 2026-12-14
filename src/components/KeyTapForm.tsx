@@ -21,14 +21,13 @@ export default function KeyTapForm({ demoUrl }: { demoUrl: string }) {
         name: "",
         companyName: "",
         phone: "",
-        businessType: "",
         website: "",
     });
     // Made once per form load: sending twice is then one lead, not two.
     const [leadId] = useState(newLeadId);
     const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error">("idle");
 
-    const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => {
+    const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
         const { name, value } = e.target;
         setFormData((prev) => ({ ...prev, [name]: value }));
     };
@@ -127,21 +126,6 @@ export default function KeyTapForm({ demoUrl }: { demoUrl: string }) {
                 value={formData.phone}
                 onChange={handleChange}
             />
-            <select
-                className={inputClass + " appearance-none"}
-                name="businessType"
-                required
-                value={formData.businessType}
-                onChange={handleChange}
-            >
-                <option value="" disabled>
-                    Type of business
-                </option>
-                <option value="Dealership">Dealership</option>
-                <option value="Dealer group">Dealer group</option>
-                <option value="Workshop">Workshop</option>
-                <option value="Other">Other</option>
-            </select>
             {/* Bot trap: hidden from people and screen readers, so only a script fills it in. */}
             <input
                 name="website"

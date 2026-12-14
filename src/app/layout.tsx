@@ -17,6 +17,10 @@ const gaId = process.env.NEXT_PUBLIC_GA_ID ?? "GTM-MFGJT9W6";
 const isGtm = gaId.startsWith("GTM-");
 const tagSrc = `https://www.googletagmanager.com/${isGtm ? "gtm.js" : "gtag/js"}?id=${gaId}`;
 
+// Meta (Facebook and Instagram) pixel, so ads can count page views and leads. Public value, visible
+// in page source. Off until NEXT_PUBLIC_META_PIXEL_ID is set in Vercel.
+const metaPixelId = (process.env.NEXT_PUBLIC_META_PIXEL_ID ?? "").replace(/\D/g, "");
+
 export const metadata: Metadata = {
     metadataBase: new URL(site.url),
     title: {
@@ -72,6 +76,11 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
                             {`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());${isGtm ? "" : `gtag('config','${gaId}');`}`}
                         </Script>
                     </>
+                )}
+                {metaPixelId && (
+                    <Script id="meta-pixel" strategy="afterInteractive">
+                        {`!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','${metaPixelId}');fbq('track','PageView');`}
+                    </Script>
                 )}
             </body>
         </html>

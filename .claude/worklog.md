@@ -43,3 +43,8 @@
 - CHANGED same day (Johan: "The leads must go directly to the ERPNext system and email"): the form no longer posts to n8n. It posts to this site's own route src/app/api/keytap-lead/route.ts, which passes the lead to the AiDa leads receiver (leads.aimate.co.za, dealer vibe-aida-keytap, header X-Api-Key from Vercel env LEADS_API_KEY). Receiver > Vibe intake (source website) > ERPNext Lead on zgroup.aimate.co.za + Vibe's notify email. Receiver row: C:\Projects\pupkewitz-leads\sql\017_aida_keytap.sql (not applied yet).
 - Tested locally only: empty body 400, short phone 400, bad id 400, bot trap 200 without sending, valid lead 503 not_configured (no key on this PC). Nothing was sent anywhere.
 - To go live: apply 017 + set-source-key.sh vibe-aida-keytap on aimate-db1, put the key in Vercel as LEADS_API_KEY, switch on AiDa's lead intake in Vibe (it is off), go-live.sh for the dealer, deploy, one test lead.
+
+## 2026-12-14 (evening) KeyTap page: form and video
+- Johan: the form asked the same thing twice ("Dealership or workshop name", then "Type of business"). The type question is removed from the form and the lead route; three fields remain.
+- Page video is now Theko's cut (public/keytap/keytap-theko.mp4, poster-theko.jpg). Johan is not happy with his own take and may refilm.
+- Meta pixel support added to src/app/layout.tsx. It stays OFF until NEXT_PUBLIC_META_PIXEL_ID is set in Vercel. When it goes on, the privacy page line "The site does not use advertising or tracking cookies" must change first.
