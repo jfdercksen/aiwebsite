@@ -122,7 +122,7 @@ export default function KeyTapLandingPage() {
                             preload="none"
                             poster="/keytap/poster-theko.jpg"
                         >
-                            <source src="/keytap/keytap-theko.mp4" type="video/mp4" />
+                            <source src="/keytap/keytap-theko-v2.mp4" type="video/mp4" />
                         </video>
                         <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-ink/45 mt-3 text-center">
                             40 seconds: what a tap does
