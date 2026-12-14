@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import { ArrowRight, CheckCircle2 } from "lucide-react";
+import { qualifyQuestions, type QualifyKey } from "@/content/keytapQualify";
 
 type Tracker = (...args: unknown[]) => void;
 type TrackedWindow = Window & {
@@ -25,6 +26,9 @@ export default function KeyTapForm({ demoUrl }: { demoUrl: string }) {
     });
     // Made once per form load: sending twice is then one lead, not two.
     const [leadId] = useState(newLeadId);
+    // The four tap questions that rate the lead: business, volume, role, timing.
+    const [answers, setAnswers] = useState<Partial<Record<QualifyKey, string>>>({});
+    const [missing, setMissing] = useState(false);
     const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error">("idle");
 
     const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -34,6 +38,11 @@ export default function KeyTapForm({ demoUrl }: { demoUrl: string }) {
 
     const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
+        if (qualifyQuestions.some((q) => !answers[q.key])) {
+            setMissing(true);
+            return;
+        }
+        setMissing(false);
         setStatus("submitting");
 
         // Which ad sent this visitor, read from the page address at the moment of sending.
@@ -48,7 +57,7 @@ export default function KeyTapForm({ demoUrl }: { demoUrl: string }) {
             const response = await fetch("/api/keytap-lead", {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({ ...formData, leadId, tracking }),
+                body: JSON.stringify({ ...formData, answers, leadId, tracking }),
             });
             if (!response.ok) {
                 setStatus("error");
@@ -126,6 +135,34 @@ export default function KeyTapForm({ demoUrl }: { demoUrl: string }) {
                 value={formData.phone}
                 onChange={handleChange}
             />
+            {qualifyQuestions.map((q) => (
+                <fieldset key={q.key} className="pt-2">
+                    <legend className="font-bold text-sm mb-2">{q.question}</legend>
+                    <div className="grid grid-cols-2 gap-2">
+                        {q.options.map((o) => {
+                            const chosen = answers[q.key] === o.value;
+                            return (
+                                <button
+                                    key={o.value}
+                                    type="button"
+                                    aria-pressed={chosen}
+                                    onClick={() => setAnswers((prev) => ({ ...prev, [q.key]: o.value }))}
+                                    className={`border px-3 py-3 text-sm text-left leading-snug transition-colors ${
+                                        chosen
+                                            ? "border-primary bg-primary text-white"
+                                            : "border-ink/20 bg-paper text-ink hover:border-primary"
+                                    }`}
+                                >
+                                    {o.label}
+                                </button>
+                            );
+                        })}
+                    </div>
+                </fieldset>
+            ))}
+            {missing && (
+                <p className="text-red-700 text-sm text-center">Please tap one answer for each of the four questions.</p>
+            )}
             {/* Bot trap: hidden from people and screen readers, so only a script fills it in. */}
             <input
                 name="website"

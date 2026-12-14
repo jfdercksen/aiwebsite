@@ -52,3 +52,8 @@
 ## 2026-12-14 (late) Meta pixel on
 - Johan chose the Branding Zone portfolio for AiDa's ads (it owns the Ai Dynamic Advisory page; "Business Z" is restricted by Meta). Dataset "AiDa website", ID 28932931203052916, created there and connected to ad account "Vibe Agent" (881410508372098). Conversions API box left unticked.
 - Vercel production env NEXT_PUBLIC_META_PIXEL_ID set (public value). Privacy page sentence changed to name Google Analytics and the Meta pixel (wording approved by Johan).
+
+## 2026-12-14 (late) KeyTap form: four tap questions and a lead rating
+- Johan: the three-field form gave nothing to rate a lead on. Added four tap questions (business, cars a month, role, timing) in `src/content/keytapQualify.ts`, shared by the form and `/api/keytap-lead`.
+- The server works out Hot / Warm / Cold and a score out of 100 and sends them as answers, so they land on the ERPNext lead's note and in the team email. They are not yet filterable fields in ERPNext.
+- WhatsApp welcome is waiting on a phone number from Johan.

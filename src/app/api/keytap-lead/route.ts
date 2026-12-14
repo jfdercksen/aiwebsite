@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { qualifyQuestions, rateLead } from "@/content/keytapQualify";
 
 // KeyTap landing page lead. The browser posts here; this server route passes the lead to the
 // AiDa leads receiver with the page's own source key (never sent to the browser). The receiver
@@ -38,6 +39,14 @@ export async function POST(req: NextRequest) {
         return NextResponse.json({ ok: false, error: "invalid_id" }, { status: 400 });
     }
 
+    // The four tap answers. The rating is worked out here, on the server, never taken from the browser.
+    const rated = rateLead((body.answers ?? {}) as Record<string, unknown>);
+    if (!rated) return NextResponse.json({ ok: false, error: "missing_answers" }, { status: 400 });
+    const qualifying: Record<string, string> = { lead_rating: rated.rating, lead_score: `${rated.score} out of 100` };
+    qualifyQuestions.forEach((q) => {
+        qualifying[q.crmLabel] = rated.labels[q.key];
+    });
+
     const key = process.env.LEADS_API_KEY;
     if (!key) return NextResponse.json({ ok: false, error: "not_configured" }, { status: 503 });
 
@@ -60,6 +69,8 @@ export async function POST(req: NextRequest) {
                         full_name: name,
                         phone_number: phone,
                         company_name: company,
+                        // These land, in this order, on the ERPNext lead's note and in the team email.
+                        ...qualifying,
                         interest: "KeyTap demo",
                     },
                     tracking,
