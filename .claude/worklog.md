@@ -48,3 +48,7 @@
 - Johan: the form asked the same thing twice ("Dealership or workshop name", then "Type of business"). The type question is removed from the form and the lead route; three fields remain.
 - Page video is now Theko's cut (public/keytap/keytap-theko.mp4, poster-theko.jpg). Johan is not happy with his own take and may refilm.
 - Meta pixel support added to src/app/layout.tsx. It stays OFF until NEXT_PUBLIC_META_PIXEL_ID is set in Vercel. When it goes on, the privacy page line "The site does not use advertising or tracking cookies" must change first.
+
+## 2026-12-14 (late) Meta pixel on
+- Johan chose the Branding Zone portfolio for AiDa's ads (it owns the Ai Dynamic Advisory page; "Business Z" is restricted by Meta). Dataset "AiDa website", ID 28932931203052916, created there and connected to ad account "Vibe Agent" (881410508372098). Conversions API box left unticked.
+- Vercel production env NEXT_PUBLIC_META_PIXEL_ID set (public value). Privacy page sentence changed to name Google Analytics and the Meta pixel (wording approved by Johan).

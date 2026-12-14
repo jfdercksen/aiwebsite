@@ -34,8 +34,10 @@ export default function PrivacyPage() {
                         <p>
                             When you fill in a form on this site we receive what you type: your name, email
                             address, phone number, company name and the answers you give about your business.
-                            We use it only to reply to you and to prepare for a call you asked for. The site does
-                            not use advertising or tracking cookies. Our hosting provider keeps standard server
+                            We use it only to reply to you and to prepare for a call you asked for. The site uses
+                            Google Analytics and the Meta pixel to count visits and to measure how our adverts
+                            perform. These set cookies and share page-visit information with Google and Meta. We
+                            do not sell your details. Our hosting provider keeps standard server
                             logs (such as IP address and pages requested) for security and reliability.
                         </p>
                     ),
