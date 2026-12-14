@@ -9,7 +9,8 @@ export type Menu = { services: MenuLink[]; industries: MenuLink[]; products: Men
 
 export default function LayoutWrapper({ children, menu }: { children: React.ReactNode; menu: Menu }) {
     const pathname = usePathname();
-    const isFunnel = pathname.startsWith("/audit");
+    // Ad landing pages carry their own minimal header and footer.
+    const isFunnel = pathname.startsWith("/audit") || pathname === "/keytap";
 
     return (
         <>

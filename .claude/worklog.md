@@ -31,3 +31,15 @@
 - Home: graph replaces the run log in the hero, new section 01 "The company brain", sections renumbered to 11. H1 keyword unchanged (AI automation South Africa).
 - Menu "The Brain", footer link, sitemap entry, FDE page lead/step 1/FAQ mention the brain.
 - Local preview uses `next start` on port 3123, so run `npm run build` before previewing.
+
+## 2026-12-14 KeyTap ad landing page (branch keytap-landing, NOT committed, NOT deployed)
+- Why: Johan wants a paid campaign (Instagram, TikTok) that sends dealerships to a lead funnel, not just organic posts.
+- New /keytap page (src/app/keytap/page.tsx) with its own minimal header and footer (LayoutWrapper treats it as a funnel). noindex, canonical to /products/keytap, not in the sitemap.
+- New src/components/KeyTapForm.tsx: name, business, WhatsApp number, business type. Posts to the same n8n receiver as AuditForm with the same field names (email sent empty, interestArea "KeyTap demo") plus source and utm_* values. On success it pushes generate_lead to dataLayer and calls fbq / ttq if those pixels are on the page.
+- Video: public/keytap/keytap.mp4 (720x1280, 4.6 MB) and poster.jpg, from the studio's 14 Dec cut of Johan's take.
+- Demo button points at https://tap.aiautomations.co.za/k/keytapdemo, which does not exist until C:\Projects\keytap\supabase\seed\public-demo.sql is applied.
+- Not tested: a real form submission (it would create a live lead), and whether the n8n flow accepts an empty email.
+- Not done: Meta and TikTok pixels (can go in through the existing GTM container), ad versions of the shorts.
+- CHANGED same day (Johan: "The leads must go directly to the ERPNext system and email"): the form no longer posts to n8n. It posts to this site's own route src/app/api/keytap-lead/route.ts, which passes the lead to the AiDa leads receiver (leads.aimate.co.za, dealer vibe-aida-keytap, header X-Api-Key from Vercel env LEADS_API_KEY). Receiver > Vibe intake (source website) > ERPNext Lead on zgroup.aimate.co.za + Vibe's notify email. Receiver row: C:\Projects\pupkewitz-leads\sql\017_aida_keytap.sql (not applied yet).
+- Tested locally only: empty body 400, short phone 400, bad id 400, bot trap 200 without sending, valid lead 503 not_configured (no key on this PC). Nothing was sent anywhere.
+- To go live: apply 017 + set-source-key.sh vibe-aida-keytap on aimate-db1, put the key in Vercel as LEADS_API_KEY, switch on AiDa's lead intake in Vibe (it is off), go-live.sh for the dealer, deploy, one test lead.
