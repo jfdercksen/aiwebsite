@@ -21,6 +21,7 @@ export default function KeyTapForm({ demoUrl }: { demoUrl: string }) {
     const [formData, setFormData] = useState({
         name: "",
         companyName: "",
+        email: "",
         phone: "",
         website: "",
     });
@@ -121,6 +122,18 @@ export default function KeyTapForm({ demoUrl }: { demoUrl: string }) {
                 maxLength={100}
                 required
                 value={formData.companyName}
+                onChange={handleChange}
+            />
+            <input
+                className={inputClass}
+                name="email"
+                type="email"
+                inputMode="email"
+                placeholder="Work email address"
+                autoComplete="email"
+                maxLength={254}
+                required
+                value={formData.email}
                 onChange={handleChange}
             />
             <input

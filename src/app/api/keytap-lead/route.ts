@@ -30,8 +30,11 @@ export async function POST(req: NextRequest) {
     const phone = clean(body.phone, 30);
     const leadId = clean(body.leadId, 64);
 
+    const email = clean(body.email, 254).toLowerCase();
+
     const phoneDigits = phone.replace(/\D/g, "");
-    if (!name || !company || phoneDigits.length < 9 || phoneDigits.length > 15) {
+    const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email);
+    if (!name || !company || !emailOk || phoneDigits.length < 9 || phoneDigits.length > 15) {
         return NextResponse.json({ ok: false, error: "missing_fields" }, { status: 400 });
     }
     // One id per form load, so a double tap on Send is one lead, not two.
@@ -67,6 +70,7 @@ export async function POST(req: NextRequest) {
                     platform: "website",
                     data: {
                         full_name: name,
+                        email,
                         phone_number: phone,
                         company_name: company,
                         // These land, in this order, on the ERPNext lead's note and in the team email.
